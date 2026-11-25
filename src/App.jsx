@@ -455,7 +455,7 @@ function Student({ student }) {
 			<div className="student" style={{ backgroundColor: student.config.color }}>
 				<div className="student-controls">
 					<label className="label sr-only" htmlFor="student-name">Student name</label>
-					<input className="student-name" name="student-name" defaultValue={student.name} style={{ backgroundColor: student.config.color }} onFocus={(event) => event.target.style.backgroundColor = theme === "light" ? "#fff" : "#222"} onBlur={(event) => event.target.style.backgroundColor = student.config.color} onChange={updateName} />
+					<input className="student-name" name="student-name" defaultValue={student.name} style={{ backgroundColor: student.config.color }} onFocus={(event) => event.target.style.setProperty("background-color", "var(--background-color-base)")} onBlur={(event) => event.target.style.backgroundColor = student.config.color} onChange={updateName} />
 					<label className="label sr-only" htmlFor="student-color">Student color</label>
 					<input className="input-color" type="color" name="student-color" onChange={updateColor} defaultValue={student.config.color} title="Student color" />
 					<button className="button delete-button" title="Delete Student" onClick={deleteStudent}>×</button>
