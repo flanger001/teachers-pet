@@ -1,3 +1,8 @@
+DEPLOY_SERVER=mnemosyne
+APP_NAME=teachers-pet
+SHARE_DIR=/media/nfs/www/sites/$(APP_NAME)
+TMP_DIR=~/tmp/$(APP_NAME)
+
 build:
 	npm run build -- --base=/teachers-pet
 
@@ -9,8 +14,9 @@ tag:
 	git push --follow-tags origin main
 
 sync:
-	ssh happynas "mkdir -p /volume3/Objects/www/sites/teachers-pet && rm -r /volume3/Objects/www/sites/teachers-pet/*"
-	scp -r dist/* happynas:/Objects/www/sites/teachers-pet
+	ssh $(DEPLOY_SERVER) "mkdir -p $(TMP_DIR)"
+	scp -r dist/* "$(DEPLOY_SERVER):$(TMP_DIR)"
+	ssh $(DEPLOY_SERVER) "sudo -iS rsync -rav --chmod=D0755,F644 --chown=1001:10 $(TMP_DIR)/* $(SHARE_DIR); rm -rf $(TMP_DIR)"
 
 deploy: build zip tag sync
 	gh release create v`cat version` --notes-from-tag
